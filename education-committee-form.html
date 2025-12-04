@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Committee Member Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Education Committee Member Registration</h1>
+            <p class="subtitle">Please provide accurate information for committee member registration</p>
+        </header>
+
+        <form id="committeeForm" novalidate>
+            <!-- Personal Information Section -->
+            <fieldset>
+                <legend>Personal Information</legend>
+                
+                <div class="form-group">
+                    <label for="fullName" class="required">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="fullName-error"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                    >
+                    <span class="error-message" id="fullName-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" class="required">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="phone-error"
+                        placeholder="+1234567890"
+                        pattern="^\+?[1-9]\d{1,14}$"
+                        autocomplete="tel"
+                    >
+                    <span class="help-text">Format: +CountryCode followed by number (e.g., +1234567890)</span>
+                    <span class="error-message" id="phone-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="required">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="email-error"
+                        placeholder="your.email@example.com"
+                        autocomplete="email"
+                    >
+                    <span class="error-message" id="email-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberId" class="required">Member ID</label>
+                    <input 
+                        type="text" 
+                        id="memberId" 
+                        name="memberId" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="memberId-error"
+                        placeholder="Enter your unique member ID"
+                        pattern="^[A-Z0-9\-]{5,20}$"
+                    >
+                    <span class="help-text">Member ID should be 5-20 characters (letters, numbers, and hyphens)</span>
+                    <span class="error-message" id="memberId-error" role="alert"></span>
+                </div>
+            </fieldset>
+
+            <!-- Role Information Section -->
+            <fieldset>
+                <legend>Role Information</legend>
+                
+                <div class="form-group">
+                    <label for="position" class="required">Position</label>
+                    <select 
+                        id="position" 
+                        name="position" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="position-error"
+                    >
+                        <option value="">-- Select Position --</option>
+                        <option value="chairperson">Chairperson</option>
+                        <option value="vice-chairperson">Vice Chairperson</option>
+                        <option value="secretary">Secretary</option>
+                        <option value="treasurer">Treasurer</option>
+                        <option value="member">Committee Member</option>
+                        <option value="advisor">Advisor</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <span class="error-message" id="position-error" role="alert"></span>
+                </div>
+
+                <div class="form-group optional-field" id="otherPositionGroup" style="display: none;">
+                    <label for="otherPosition">Specify Other Position</label>
+                    <input 
+                        type="text" 
+                        id="otherPosition" 
+                        name="otherPosition" 
+                        aria-describedby="otherPosition-error"
+                        placeholder="Please specify your position"
+                    >
+                    <span class="error-message" id="otherPosition-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department/Faculty (Optional)</label>
+                    <input 
+                        type="text" 
+                        id="department" 
+                        name="department" 
+                        placeholder="e.g., Mathematics, Science, etc."
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="yearsOfService">Years of Service (Optional)</label>
+                    <input 
+                        type="number" 
+                        id="yearsOfService" 
+                        name="yearsOfService" 
+                        min="0" 
+                        max="50"
+                        placeholder="Years in education"
+                    >
+                </div>
+            </fieldset>
+
+            <!-- Election Eligibility Section -->
+            <fieldset>
+                <legend>Election Eligibility</legend>
+                
+                <div class="form-group">
+                    <label class="required">Election Participation</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input 
+                                type="checkbox" 
+                                id="isVoter" 
+                                name="isVoter"
+                                aria-describedby="eligibility-error"
+                            >
+                            <label for="isVoter">Eligible to Vote</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input 
+                                type="checkbox" 
+                                id="isCandidate" 
+                                name="isCandidate"
+                            >
+                            <label for="isCandidate">Running as Candidate</label>
+                        </div>
+                    </div>
+                    <span class="error-message" id="eligibility-error" role="alert"></span>
+                </div>
+
+                <div class="form-group optional-field" id="candidatePositionGroup" style="display: none;">
+                    <label for="candidatePosition" class="required">Position Running For</label>
+                    <select 
+                        id="candidatePosition" 
+                        name="candidatePosition"
+                        aria-describedby="candidatePosition-error"
+                    >
+                        <option value="">-- Select Position --</option>
+                        <option value="chairperson">Chairperson</option>
+                        <option value="vice-chairperson">Vice Chairperson</option>
+                        <option value="secretary">Secretary</option>
+                        <option value="treasurer">Treasurer</option>
+                        <option value="committee-member">Committee Member</option>
+                    </select>
+                    <span class="error-message" id="candidatePosition-error" role="alert"></span>
+                </div>
+            </fieldset>
+
+            <!-- Verification Section -->
+            <fieldset>
+                <legend>Verification</legend>
+                
+                <div class="form-group">
+                    <label class="required">Verification Method</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input 
+                                type="radio" 
+                                id="verifyOTP" 
+                                name="verificationType" 
+                                value="otp"
+                                required
+                                aria-required="true"
+                                aria-describedby="verification-error"
+                            >
+                            <label for="verifyOTP">OTP Verification (via SMS/Email)</label>
+                        </div>
+                        <div class="radio-item">
+                            <input 
+                                type="radio" 
+                                id="verifyAdmin" 
+                                name="verificationType" 
+                                value="admin"
+                                required
+                                aria-required="true"
+                            >
+                            <label for="verifyAdmin">Admin Verification</label>
+                        </div>
+                    </div>
+                    <span class="error-message" id="verification-error" role="alert"></span>
+                </div>
+
+                <div class="form-group optional-field" id="otpGroup" style="display: none;">
+                    <button type="button" id="sendOTP" class="btn btn-secondary">Send OTP</button>
+                    <div id="otpInputGroup" style="display: none; margin-top: 1rem;">
+                        <label for="otpCode" class="required">Enter OTP Code</label>
+                        <input 
+                            type="text" 
+                            id="otpCode" 
+                            name="otpCode" 
+                            placeholder="Enter 6-digit code"
+                            pattern="^\d{6}$"
+                            maxlength="6"
+                            aria-describedby="otpCode-error"
+                        >
+                        <span class="error-message" id="otpCode-error" role="alert"></span>
+                        <p class="help-text" id="otpMessage"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input 
+                            type="checkbox" 
+                            id="accuracyConfirm" 
+                            name="accuracyConfirm"
+                            required
+                            aria-required="true"
+                            aria-describedby="accuracy-error"
+                        >
+                        <label for="accuracyConfirm" class="required">
+                            I confirm that all information provided is accurate and complete
+                        </label>
+                    </div>
+                    <span class="error-message" id="accuracy-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input 
+                            type="checkbox" 
+                            id="agreementConfirm" 
+                            name="agreementConfirm"
+                            required
+                            aria-required="true"
+                            aria-describedby="agreement-error"
+                        >
+                        <label for="agreementConfirm" class="required">
+                            I agree to the terms and conditions of committee membership
+                        </label>
+                    </div>
+                    <span class="error-message" id="agreement-error" role="alert"></span>
+                </div>
+            </fieldset>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" id="resetBtn" class="btn btn-secondary">Reset Form</button>
+                <button type="submit" class="btn btn-primary">Submit Registration</button>
+            </div>
+        </form>
+
+        <!-- Output Display -->
+        <div id="outputSection" class="output-section" style="display: none;">
+            <h2>Registration Data (DB-Ready JSON)</h2>
+            <div class="output-controls">
+                <button type="button" id="copyJSON" class="btn btn-secondary">Copy JSON</button>
+                <button type="button" id="downloadJSON" class="btn btn-secondary">Download JSON</button>
+            </div>
+            <pre id="jsonOutput" aria-label="JSON output"></pre>
+        </div>
+    </div>
+
+    <script src="form-validation.js"></script>
+</body>
+</html>

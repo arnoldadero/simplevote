@@ -1,0 +1,225 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Education Committee Member Registration Schema",
+  "description": "Database schema for education committee member data collection",
+  "type": "object",
+  "required": [
+    "personalInfo",
+    "roleInfo",
+    "electionEligibility",
+    "verification",
+    "metadata"
+  ],
+  "properties": {
+    "personalInfo": {
+      "type": "object",
+      "description": "Personal information of the committee member",
+      "required": ["fullName", "phone", "email", "memberId"],
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full legal name of the member"
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^\\+?[1-9]\\d{1,14}$",
+          "description": "Phone number in E.164 format with country code"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Valid email address for communication"
+        },
+        "memberId": {
+          "type": "string",
+          "pattern": "^[A-Z0-9\\-]{5,20}$",
+          "description": "Unique member identification code (5-20 characters, uppercase letters, numbers, hyphens)"
+        }
+      }
+    },
+    "roleInfo": {
+      "type": "object",
+      "description": "Committee role and position information",
+      "required": ["position"],
+      "properties": {
+        "position": {
+          "type": "string",
+          "enum": [
+            "chairperson",
+            "vice-chairperson",
+            "secretary",
+            "treasurer",
+            "member",
+            "advisor",
+            "other"
+          ],
+          "description": "Primary position in the committee"
+        },
+        "otherPosition": {
+          "type": ["string", "null"],
+          "maxLength": 100,
+          "description": "Specification for 'other' position type (required if position is 'other')"
+        },
+        "department": {
+          "type": ["string", "null"],
+          "maxLength": 100,
+          "description": "Department or faculty affiliation (optional)"
+        },
+        "yearsOfService": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 50,
+          "description": "Years of service in education (optional)"
+        }
+      }
+    },
+    "electionEligibility": {
+      "type": "object",
+      "description": "Election participation eligibility information",
+      "properties": {
+        "isVoter": {
+          "type": "boolean",
+          "description": "Whether the member is eligible to vote"
+        },
+        "isCandidate": {
+          "type": "boolean",
+          "description": "Whether the member is running as a candidate"
+        },
+        "candidatePosition": {
+          "type": ["string", "null"],
+          "enum": [
+            "chairperson",
+            "vice-chairperson",
+            "secretary",
+            "treasurer",
+            "committee-member",
+            null
+          ],
+          "description": "Position the member is running for (required if isCandidate is true)"
+        }
+      },
+      "allOf": [
+        {
+          "description": "At least one of isVoter or isCandidate must be true",
+          "anyOf": [
+            { "properties": { "isVoter": { "const": true } } },
+            { "properties": { "isCandidate": { "const": true } } }
+          ]
+        },
+        {
+          "if": {
+            "properties": { "isCandidate": { "const": true } }
+          },
+          "then": {
+            "properties": {
+              "candidatePosition": {
+                "type": "string",
+                "not": { "const": null }
+              }
+            },
+            "required": ["candidatePosition"]
+          }
+        }
+      ]
+    },
+    "verification": {
+      "type": "object",
+      "description": "Verification and agreement confirmations",
+      "required": ["method", "accuracyConfirmed", "agreementConfirmed"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["otp", "admin"],
+          "description": "Verification method used"
+        },
+        "otpVerified": {
+          "type": ["boolean", "null"],
+          "description": "OTP verification status (required if method is 'otp')"
+        },
+        "accuracyConfirmed": {
+          "type": "boolean",
+          "const": true,
+          "description": "Confirmation that all information is accurate"
+        },
+        "agreementConfirmed": {
+          "type": "boolean",
+          "const": true,
+          "description": "Confirmation of agreement to terms and conditions"
+        }
+      },
+      "if": {
+        "properties": { "method": { "const": "otp" } }
+      },
+      "then": {
+        "properties": {
+          "otpVerified": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": ["otpVerified"]
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "System metadata for tracking and processing",
+      "required": ["submissionTimestamp", "formVersion", "status"],
+      "properties": {
+        "submissionTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp of form submission"
+        },
+        "formVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Version of the form used for submission"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_verification",
+            "verified",
+            "approved",
+            "rejected"
+          ],
+          "description": "Current status of the registration"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "personalInfo": {
+        "fullName": "Jane Smith",
+        "phone": "+14155552671",
+        "email": "jane.smith@example.edu",
+        "memberId": "EDU-2024-001"
+      },
+      "roleInfo": {
+        "position": "chairperson",
+        "otherPosition": null,
+        "department": "Mathematics",
+        "yearsOfService": 15
+      },
+      "electionEligibility": {
+        "isVoter": true,
+        "isCandidate": true,
+        "candidatePosition": "chairperson"
+      },
+      "verification": {
+        "method": "otp",
+        "otpVerified": true,
+        "accuracyConfirmed": true,
+        "agreementConfirmed": true
+      },
+      "metadata": {
+        "submissionTimestamp": "2024-12-04T01:36:00.000Z",
+        "formVersion": "1.0.0",
+        "status": "pending_verification"
+      }
+    }
+  ]
+}
