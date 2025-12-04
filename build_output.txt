@@ -1,0 +1,32 @@
+
+> app_temp@0.1.0 build
+> next build
+
+   Γû▓ Next.js 16.0.7 (Turbopack)
+
+   Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./components/CommitteeForm.tsx:5:1
+Module not found: Can't resolve '@hookform/resolvers/zod'
+  3 | import React, { useState } from 'react';
+  4 | import { useForm, FormProvider } from 'react-hook-form';
+> 5 | import { zodResolver } from '@hookform/resolvers/zod';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  6 | import { committeeFormSchema, CommitteeFormData } from '@/lib/schema';
+  7 | import { PersonalInfo } from './FormSections/PersonalInfo';
+  8 | import { CommitteeRole } from './FormSections/CommitteeRole';
+
+
+
+Import trace:
+  Server Component:
+    ./components/CommitteeForm.tsx
+    ./app/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (./components/CommitteeForm.tsx:5:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)

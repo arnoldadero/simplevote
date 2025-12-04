@@ -1,0 +1,26 @@
+
+> app_temp@0.1.0 build
+> next build
+
+   Γû▓ Next.js 16.0.7 (Turbopack)
+
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully in 7.8s
+   Running TypeScript ...
+Failed to compile.
+
+./components/CommitteeForm.tsx:38:9
+Type error: Type 'Resolver<{ fullName: string; phone: string; email: string; position: "chairperson" | "deputy-chair" | "secretary" | "treasurer" | "member" | "observer" | "other"; verificationMethod: "otp" | "admin"; ... 9 more ...; otpCode?: string | undefined; }, any, { ...; }>' is not assignable to type 'Resolver<{ fullName: string; phone: string; email: string; position: "chairperson" | "deputy-chair" | "secretary" | "treasurer" | "member" | "observer" | "other"; isVoter: boolean; isCandidate: boolean; ... 8 more ...; otpCode?: string | undefined; }, any, { ...; }>'.
+  Types of parameters 'options' and 'options' are incompatible.
+    Type 'ResolverOptions<{ fullName: string; phone: string; email: string; position: "chairperson" | "deputy-chair" | "secretary" | "treasurer" | "member" | "observer" | "other"; isVoter: boolean; isCandidate: boolean; ... 8 more ...; otpCode?: string | undefined; }>' is not assignable to type 'ResolverOptions<{ fullName: string; phone: string; email: string; position: "chairperson" | "deputy-chair" | "secretary" | "treasurer" | "member" | "observer" | "other"; verificationMethod: "otp" | "admin"; ... 9 more ...; otpCode?: string | undefined; }>'.
+      Type 'boolean | undefined' is not assignable to type 'boolean'.
+        Type 'undefined' is not assignable to type 'boolean'.
+
+  36 |
+  37 |     const methods = useForm<CommitteeFormData>({
+> 38 |         resolver: zodResolver(committeeFormSchema),
+     |         ^
+  39 |         defaultValues: {
+  40 |             isVoter: false,
+  41 |             isCandidate: false,
+Next.js build worker exited with code: 1 and signal: null

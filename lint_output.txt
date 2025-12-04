@@ -1,0 +1,24 @@
+
+> app_temp@0.1.0 lint
+> eslint
+
+(node:6276) ESLintIgnoreWarning: The ".eslintignore" file is no longer supported. Switch to using the "ignores" property in "eslint.config.js": https://eslint.org/docs/latest/use/configure/migration-guide#ignoring-files
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+C:\Senior dev\simplevote\components\CommitteeForm.tsx
+  16:56  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  31:46  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Senior dev\simplevote\components\CommitteeForm.tsx:31:46
+  29 |         // Transform data for DB output
+  30 |         const dbOutput = {
+> 31 |             user_id: data.memberId || `USR-${Math.random().toString(36).substr(2, 9).toUpperCase()}`,
+     |                                              ^^^^^^^^^^^^^ Cannot call impure function
+  32 |             name: data.fullName,
+  33 |             phone: data.phone,
+  34 |             email: data.email,  react-hooks/purity
+
+Γ£û 2 problems (2 errors, 0 warnings)
+
